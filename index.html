@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HimiReZ Guide Codex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bold, glowing, game-launcher premium
+   IDEA: a night sky over Teyvat with a living aurora; every character is a glowing glass card
+   PICTURE: rotating star chart with cursor-revealed constellations inside an aurora glow
+   COLOUR and TYPE: midnight indigo, aurora cyan/violet/pink, star gold; Unbounded + Outfit
+   LAYOUT: hero with search, sticky A–Z rail, letter-grouped glass cards, guide drawer */
+:root{color-scheme:dark;
+--bg:#070a1c;--bg2:rgba(255,255,255,.07);--card:rgba(255,255,255,.045);
+--ink:#f2f4ff;--mute:#a3a9cf;--line:rgba(160,170,255,.16);
+--gold:#ffd166;--star:#4de8ff;--rose:#ff5fa2;--vio:#8b6bff;
+--aur:linear-gradient(100deg,#4de8ff,#8b6bff 45%,#ff5fa2 80%,#ffd166);
+--mx:50vw;--my:30vh}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(480px circle at var(--mx) var(--my),rgba(139,107,255,.16),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 20%,#cfe,transparent),radial-gradient(1px 1px at 40% 70%,#fff,transparent),radial-gradient(1px 1px at 55% 15%,#fff,transparent);background-size:340px 340px;animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.2}}
+.aurora{position:fixed;inset:-20% -10% auto;height:90vh;z-index:0;pointer-events:none;filter:blur(70px);opacity:.55}
+.aurora i{position:absolute;border-radius:50%;animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:40vh;left:8%;top:10%;background:#2fd4ff}
+.aurora i:nth-child(2){width:40vw;height:46vh;left:42%;top:4%;background:#7a4dff;animation-delay:-6s}
+.aurora i:nth-child(3){width:34vw;height:34vh;left:66%;top:22%;background:#ff4f9a;animation-delay:-12s}
+@keyframes drift{to{transform:translate(6vw,8vh) scale(1.15)}}
+.grad{background:var(--aur);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--star);outline-offset:3px;border-radius:8px}
+.band{position:relative;z-index:1;padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cur,#dot{position:fixed;left:0;top:0;pointer-events:none;z-index:100;border-radius:50%;display:none}
+#cur{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--star);box-shadow:0 0 14px rgba(77,232,255,.6);transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+#dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;box-shadow:0 0 10px #fff}
+#cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(255,95,162,.12);border-color:var(--rose);box-shadow:0 0 24px rgba(255,95,162,.6)}
+@media (pointer:fine){#cur,#dot{display:block}body,a,button,input,select{cursor:none}}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in oklab,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:none}
+.brand{font-family:Unbounded,sans-serif;font-weight:900;letter-spacing:.04em;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:28px;height:28px;animation:spin 18s linear infinite}
+.top nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;transition:transform .2s,border-color .2s}
+.ib:hover{transform:translateY(-2px);border-color:var(--gold)}
+.ib svg{width:20px;height:20px}
+.brand{white-space:nowrap}
+.wm{font:900 20px Unbounded,sans-serif;letter-spacing:-.02em}
+.bsub{font:600 12px Outfit,sans-serif;color:var(--mute);border-left:1px solid var(--line);padding-left:10px;margin-left:2px}
+.mus{height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;gap:9px;padding:0 16px 0 14px;font-weight:700;font-size:14px;transition:border-color .2s,box-shadow .3s}
+.mus:hover{border-color:var(--star)}
+.mus[aria-pressed=true]{border-color:var(--star);box-shadow:0 0 22px -6px rgba(77,232,255,.8)}
+.eq{display:flex;gap:2px;align-items:flex-end;height:16px}
+.eq i{width:3px;height:4px;border-radius:2px;background:var(--aur);background-size:400% 100%}
+.mus[aria-pressed=true] .eq i{animation:eq 1s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.4s!important}.eq i:nth-child(3){animation-delay:-.7s!important}.eq i:nth-child(4){animation-delay:-.2s!important}
+@keyframes eq{0%{height:3px}100%{height:16px}}
+@media(max-width:600px){.bsub,.ml{display:none}.mus{padding:0 14px}}
+@media(max-width:600px){.yt .full,.search kbd{display:none}}
+.yt{height:44px;padding:0 18px;border-radius:22px;background:var(--aur);color:#0a0b1e;box-shadow:0 8px 30px -8px rgba(139,107,255,.8);text-decoration:none;display:flex;align-items:center;font-weight:700;font-size:14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div id="cur"></div><div id="dot"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="HimiReZ Guide Codex"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4de8ff"/><stop offset=".5" stop-color="#8b6bff"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><path d="M20 3 23 17 37 20 23 23 20 37 17 23 3 20 17 17Z" fill="url(#bg1)"/></svg><span class="wm">Himi<span class="grad">ReZ</span></span><small class="bsub">Guide Codex</small></a>
+  <nav>
+    <button class="mus" id="mus" aria-pressed="false" data-s><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ml">Music</span></button>
+    <button class="ib" id="snd" aria-label="Toggle sound effects" aria-pressed="true" data-s></button>
+    <a class="yt" href="https://www.youtube.com/@himirez" target="_blank" rel="noopener" data-s><span class="full">HimiReZ on&nbsp;</span>YouTube</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{min-height:min(88vh,760px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:hidden}
+.kick{color:var(--star);font-weight:700;font-size:15px;margin:0 0 18px;display:flex;gap:10px;align-items:center}
+.kick::before{content:"";width:36px;height:2px;border-radius:2px;background:var(--aur)}
+.hero h1{font-size:clamp(40px,6.6vw,92px);font-weight:900;letter-spacing:-.03em}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .sub{display:block;font:500 .3em/1.3 Outfit,sans-serif;letter-spacing:0;color:var(--mute);margin-top:12px}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero h1 .sub b{font:800 1em Unbounded,sans-serif;color:var(--ink)}
+.motto{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 0;font:800 clamp(14px,1.6vw,17px) Unbounded,sans-serif;letter-spacing:.02em}
+.motto span{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+.motto span:nth-of-type(1){animation-delay:.45s;color:var(--star)}.motto span:nth-of-type(2){animation-delay:.6s;color:#b9a8ff}.motto span:nth-of-type(3){animation-delay:.75s;background:var(--aur);color:#0a0b1e;border-color:transparent;box-shadow:0 8px 30px -10px rgba(255,95,162,.9)}
+.motto i{width:6px;height:6px;border-radius:50%;background:var(--mute)}
+.lede{font-size:17px;color:var(--mute);max-width:52ch;margin:20px 0 26px}
+.search{position:relative;max-width:560px}
+.search input{width:100%;height:64px;border-radius:32px;border:1px solid var(--line);background:var(--card);padding:0 70px 0 58px;font:600 17px Outfit,sans-serif;color:var(--ink);box-shadow:0 20px 60px -20px rgba(139,107,255,.7);backdrop-filter:blur(10px);transition:border-color .2s,box-shadow .3s}
+.search input:focus{outline:none;border-color:var(--star);box-shadow:0 0 0 5px rgba(77,232,255,.18),0 20px 60px -20px rgba(77,232,255,.6)}
+.search>svg{z-index:2;position:absolute;left:22px;top:21px;width:22px;height:22px;color:var(--star)}
+.search kbd{position:absolute;right:20px;top:20px;font:600 13px Outfit,sans-serif;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--mute)}
+.stats{display:flex;gap:clamp(18px,4vw,44px);margin-top:30px;flex-wrap:wrap}
+.stats b{display:block;font:900 clamp(26px,3vw,38px) Unbounded,sans-serif;background:var(--aur);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--mute);font-size:14px}
+.chart{touch-action:pan-y;position:relative;aspect-ratio:1;width:min(100%,560px);justify-self:center}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart .base{color:rgba(160,170,255,.28)}
+.chart .reveal{color:var(--star);-webkit-mask:radial-gradient(150px circle at var(--rx,-200px) var(--ry,-200px),#000 30%,transparent 72%);mask:radial-gradient(150px circle at var(--rx,-200px) var(--ry,-200px),#000 30%,transparent 72%)}
+.r1{animation:spin 90s linear infinite;transform-origin:50% 50%}
+.r2{animation:spin 60s linear infinite reverse;transform-origin:50% 50%}
+.chart .core{position:absolute;inset:34%;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 30% 25%,#8b6bff,#2a1d6e 55%,#0c0f2e);box-shadow:0 0 90px -10px rgba(139,107,255,.9),0 0 40px rgba(77,232,255,.35),inset 0 2px 0 rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.25);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 120px 0 rgba(255,95,162,.7),0 0 50px rgba(77,232,255,.5),inset 0 2px 0 rgba(255,255,255,.35)}}
+.core b{font:900 clamp(34px,6vw,64px) Unbounded,sans-serif;display:block;line-height:1}
+.core .orb{display:block;font:800 11px Unbounded,sans-serif;font-style:normal;letter-spacing:.12em;color:var(--star);margin-top:6px}
+.core small{font-size:13px;color:var(--mute);font-weight:600}
+.hc{display:none}@media(pointer:coarse){.hf{display:none}.hc{display:inline}}
+.hint{position:absolute;bottom:2%;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:auto}.chart{width:min(100%,380px);order:-1}}
+</style>
+<section class="band hero wrap" id="top">
+  <div>
+    <p class="kick">HimiReZ presents · Genshin Impact</p>
+    <h1 aria-label="HimiReZ Guide Codex"><span style="animation-delay:.05s">Himi</span><span class="grad" style="animation-delay:.14s">ReZ</span><span class="sub"><b>Guide Codex</b> — every character, every guide</span></h1>
+    <p class="motto"><span>Easy</span><i></i><span>Simple</span><i></i><span>Best Guides</span></p>
+    <p class="lede">Search a character and get every build guide, kit breakdown and quick Short from the HimiReZ channel, laid out as one branch.</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search a character… Raiden, Skirk, Nefer" autocomplete="off" aria-label="Search characters">
+      <kbd>/</kbd>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="chart" id="chart" aria-hidden="true">
+    <svg class="base" viewBox="0 0 400 400" id="chBase"></svg>
+    <svg class="reveal" viewBox="0 0 400 400" id="chRev"></svg>
+    <div class="core"><div><b id="coreN">0</b><small>characters</small><em class="orb">HimiReZ</em></div></div>
+    <div class="hint"><span class="hf">Move your cursor over the star chart</span><span class="hc">Drag across the star chart</span></div>
+  </div>
+</section>
+
+<style>
+.ctl{position:sticky;top:69px;z-index:15;background:color-mix(in oklab,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-block:1px solid var(--line);padding:12px max(5vw,16px)}
+.ctl .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;transition:all .25s}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--aur);color:#0a0b1e;border-color:transparent;box-shadow:0 6px 24px -8px rgba(77,232,255,.7)}
+.ctl select option{background:#111530}.ctl select{height:40px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Outfit,system-ui,sans-serif;padding:0 14px;margin-left:auto}
+.az{display:flex;gap:2px;flex-wrap:wrap;width:100%;justify-content:space-between}
+.az a{flex:1 0 26px;text-align:center;font:700 14px Unbounded,sans-serif;text-decoration:none;padding:4px 0;border-radius:6px;transition:background .2s,color .2s}
+.az a:hover{background:var(--aur);color:#0a0b1e}
+.az a.off{opacity:.22;pointer-events:none}
+.count{font-size:14px;color:var(--mute);font-weight:600}
+@media(max-width:600px){.ctl{top:69px}.az{display:none}.ctl select option{background:#111530}.ctl select{margin-left:0}}
+</style>
+<div class="ctl"><div class="wrap">
+  <div class="chips" role="group" aria-label="Filter">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="both">Long + Short</button>
+    <button class="chip" data-f="long">Has long guide</button>
+    <button class="chip" data-f="short">Has Short</button>
+  </div>
+  <span class="count" id="count"></span>
+  <select id="sort" aria-label="Sort characters">
+    <option value="az">Name A–Z</option><option value="za">Name Z–A</option>
+    <option value="el">By element</option><option value="most">Most guides</option><option value="new">Latest guide first</option>
+  </select>
+  <div class="els" id="els" role="group" aria-label="Filter by element"></div>
+  <nav class="az" id="az" aria-label="Jump to letter"></nav>
+</div></div>
+
+<style>
+.grid-band{padding-top:clamp(20px,3vw,40px)}
+.grp{margin-bottom:42px}
+.grp h2{font-size:clamp(30px,3.6vw,44px);background:var(--aur);-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.grp h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(139,107,255,.6),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.card{--h:20;position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,hsl(var(--h) 90% 60%/.10),rgba(255,255,255,.03) 60%);backdrop-filter:blur(12px);padding:22px 18px 18px;text-align:left;overflow:hidden;transform:perspective(800px) rotateX(var(--tx,0)) rotateY(var(--ty,0)) translateY(var(--ly,0));transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;opacity:0;translate:0 26px}
+.card.in{opacity:1;translate:0 0;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s,opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--cx,50%) var(--cy,-40%),hsl(var(--h) 95% 65%/.32),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{--ly:-6px;border-color:hsl(var(--h) 95% 68%);box-shadow:0 0 0 1px hsl(var(--h) 95% 68%/.4),0 26px 60px -20px hsl(var(--h) 95% 55%/.8)}
+.card:hover::before{opacity:1}
+.crest{display:block;width:74px;height:74px;position:relative;margin-bottom:16px}
+.card h3,.tags{display:flex}.card h3{display:block}
+.crest svg{position:absolute;inset:0;width:100%;height:100%;color:hsl(var(--h) 95% 68%);filter:drop-shadow(0 0 8px hsl(var(--h) 95% 60%/.7));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card:hover .crest svg{transform:rotate(120deg)}
+.crest b{position:absolute;inset:12px;border-radius:50%;display:grid;place-items:center;font:900 19px Unbounded,sans-serif;color:#fff;background:radial-gradient(circle at 30% 25%,hsl(var(--h) 95% 65%),hsl(var(--h) 70% 30%));box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.card h3{font-size:16px;font-weight:700;margin-bottom:10px;letter-spacing:-.01em}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:12px;background:var(--bg2);color:var(--mute);display:inline-flex;gap:5px;align-items:center}
+.tag.l{color:var(--star);background:rgba(77,232,255,.1)}.tag.s{color:var(--rose);background:rgba(255,95,162,.1)}
+.tag i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.tag.s i{width:5px;height:9px;border-radius:2px}
+.arrow{position:absolute;right:16px;top:20px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .3s}
+.card:hover .arrow{background:hsl(var(--h) 90% 60%);border-color:transparent;color:#fff;transform:rotate(-45deg)}
+.twig{position:absolute;right:22px;bottom:20px;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.twig::before{content:"";position:absolute;right:3px;top:3px;bottom:3px;width:1.5px;background:hsl(var(--h) 95% 68%/.5)}
+.twig b{position:relative;width:7px;height:7px;border-radius:50%;background:hsl(var(--h) 95% 68%);box-shadow:0 0 8px hsl(var(--h) 95% 60%)}
+.twig b::before{content:"";position:absolute;right:6px;top:3px;width:8px;height:1.5px;background:hsl(var(--h) 95% 68%/.5)}
+.twig b:nth-child(even){margin-right:10px}
+.eic{width:100%;height:100%;display:block}
+.av{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);border-radius:50%;object-fit:cover;background:radial-gradient(circle at 30% 25%,hsl(var(--h) 95% 65%),hsl(var(--h) 70% 30%));z-index:1;opacity:0;transform:scale(.8);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.av.ok{opacity:1;transform:none}
+.card:hover .av.ok{transform:scale(1.08)}
+.eb{position:absolute;right:-4px;bottom:-4px;width:28px;height:28px;border-radius:50%;padding:5px;background:#0b0f26;border:1.5px solid hsl(var(--h) 95% 65%);color:hsl(var(--h) 95% 68%);box-shadow:0 0 12px hsl(var(--h) 95% 55%/.7);z-index:2}
+.dh .eb{width:36px;height:36px;padding:7px}
+.meta{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:-4px 0 10px}
+.meta .st{color:var(--gold);letter-spacing:1px;margin-right:6px;font-size:11px;text-shadow:0 0 8px rgba(255,209,102,.6)}
+.card[data-r="4"] .meta .st{color:#c7a6ff;text-shadow:0 0 8px rgba(199,166,255,.6)}
+.els{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.elb{height:40px;border-radius:20px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;gap:7px;padding:0 13px 0 10px;font-weight:700;font-size:13.5px;transition:all .25s}
+.elb svg{width:20px;height:20px;color:hsl(var(--h) 95% 66%);filter:drop-shadow(0 0 6px hsl(var(--h) 95% 55%/.8))}
+.elb:hover{border-color:hsl(var(--h) 95% 65%)}
+.elb[aria-pressed=true]{background:hsl(var(--h) 90% 60%/.18);border-color:hsl(var(--h) 95% 65%);box-shadow:0 0 22px -6px hsl(var(--h) 95% 60%)}
+.elb.all{--h:250}
+.grp h2 .eic{width:.9em;height:.9em;color:hsl(var(--h) 95% 66%);filter:drop-shadow(0 0 10px hsl(var(--h) 95% 55%))}
+.grp.eg h2{background:none;color:hsl(var(--h) 95% 70%)}
+.grp.eg h2::after{background:linear-gradient(90deg,hsl(var(--h) 95% 60%/.6),transparent)}
+.chipsrow{display:flex;flex-wrap:wrap;gap:8px}
+.dmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dmeta span{font-size:13px;font-weight:700;padding:4px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.dmeta .de{display:inline-flex;align-items:center;gap:6px;color:hsl(var(--h) 95% 70%);border-color:hsl(var(--h) 95% 60%/.5)}
+.dmeta .de svg{width:16px;height:16px}
+.dmeta .ds{color:var(--gold)}
+.empty{text-align:center;padding:80px 0;color:var(--mute)}
+.empty b{display:block;font:700 28px Unbounded,sans-serif;color:var(--ink);margin-bottom:8px}
+</style>
+<main class="band grid-band"><div class="wrap" id="list"></div></main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:color-mix(in oklab,#0b0509 55%,transparent);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;z-index:60;top:0;right:0;height:100%;width:min(640px,100%);background:#0a0e26;border-left:1px solid var(--line);transform:translateX(104%);transition:transform .55s cubic-bezier(.16,1,.3,1);overflow-y:auto;overscroll-behavior:contain}
+.dr.on{transform:none}
+.dh{position:relative;padding:32px 28px 26px;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(420px circle at 85% -10%,hsl(var(--h) 95% 60%/.45),transparent 70%),radial-gradient(300px circle at 0% 120%,rgba(139,107,255,.3),transparent 70%)}
+.dh .crest{width:96px;height:96px;position:relative;z-index:1}
+.dh .crest b{font-size:24px;inset:15px}
+.dh h2{font-size:clamp(32px,5vw,46px)}
+.dh p{color:var(--mute);margin:8px 0 0}
+.x{position:absolute;right:20px;top:20px}
+.sec{padding:24px 28px}
+.sec h3{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec h3 em{font:700 13px Outfit,sans-serif;font-style:normal;color:var(--mute);background:var(--bg2);border-radius:10px;padding:2px 9px}
+.vl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vl a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;opacity:0;transform:translateX(30px);transition:border-color .25s,transform .25s,background .25s}
+.dr.on .vl a{animation:slide .6s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.12s + var(--i)*.06s)}
+@keyframes slide{to{opacity:1;transform:none}}
+.vl a:hover{border-color:var(--star);background:rgba(77,232,255,.07);transform:translateX(-4px)}
+.vl .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#4de8ff,#8b6bff);color:#0a0b1e}
+.vl .s .ic{width:34px;height:52px;border-radius:9px;background:linear-gradient(160deg,#ff5fa2,#ffd166);color:#0a0b1e}
+.vl .ic svg{width:18px;height:18px}
+.vl b{font-weight:700;font-size:15px;line-height:1.35;display:block}
+.vl small{color:var(--mute);font-size:13px}
+.vl .go{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.tree{position:relative;padding:8px 28px 34px 58px}
+.tree::before{content:"";position:absolute;left:38px;top:-26px;bottom:60px;width:2px;background:linear-gradient(var(--star),var(--vio),var(--rose));transform-origin:top;transform:scaleY(0);box-shadow:0 0 12px rgba(139,107,255,.8)}
+.dr.on .tree::before{animation:grow .9s cubic-bezier(.16,1,.3,1) forwards .1s}
+@keyframes grow{to{transform:scaleY(1)}}
+.br{position:relative;margin-top:22px}
+.node{position:relative;display:flex;align-items:center;gap:10px;font:800 17px Unbounded,sans-serif;margin-bottom:14px}
+.node::before{content:"";position:absolute;left:-27px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px rgba(255,255,255,.06),0 0 18px var(--c);transform:scale(0)}
+.dr.on .node::before{animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--nd)}
+@keyframes pop{to{transform:scale(1)}}
+.node em{font:700 13px Outfit,sans-serif;font-style:normal;color:var(--mute);background:var(--bg2);border-radius:10px;padding:2px 9px}
+.br.lg{--c:var(--star);--nd:.35s}.br.sh{--c:var(--rose);--nd:.6s}
+.vl{margin-left:18px!important}
+.vl li{position:relative}
+.vl li::before{content:"";position:absolute;left:-34px;top:-12px;width:30px;height:calc(50% + 12px);border-left:2px solid var(--c);border-bottom:2px solid var(--c);border-bottom-left-radius:16px;opacity:.55}
+.vl li:not(:last-child)::after{content:"";position:absolute;left:-34px;top:50%;bottom:-12px;border-left:2px solid var(--c);opacity:.55}
+.vl li:first-child::before{top:-16px;height:calc(50% + 16px)}
+.none{color:var(--mute);font-size:15px;padding:16px;border:1px dashed var(--line);border-radius:16px}
+.grpn{display:inline-block;margin-left:6px;color:var(--star);font-weight:700}
+@media(max-width:600px){.ctl{position:static}.chips,.els{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.chip,.elb{flex:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:16px 12px 14px;border-radius:18px}.crest{width:58px;height:58px}.crest b{font-size:15px;inset:10px}.eb{width:24px;height:24px;padding:4px}.card h3{font-size:14px}.meta{font-size:11.5px}.meta .st{display:block;margin:0 0 2px}.arrow{width:28px;height:28px;right:10px;top:12px}.tag{font-size:11.5px;padding:2px 8px}.twig{display:none}}
+</style>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="drName" tabindex="-1"></aside>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+footer b{font-family:Unbounded,sans-serif;color:var(--ink)}
+</style>
+<footer class="band"><div class="wrap">
+  <p><b>HimiReZ Guide Codex</b> · Easy, Simple &amp; Best Guides · a fan-made index of guides from the <a href="https://www.youtube.com/@himirez" target="_blank" rel="noopener">HimiReZ</a> YouTube channel.</p>
+  <p>Genshin Impact © HoYoverse. Not affiliated with HoYoverse. Index compiled December 2026. Element, rarity, weapon and region info from the Genshin Impact Fandom wiki.</p>
+</div></footer>
+
+<script>
+{
+const DATA=[{"n":"Aino","a":" hydro","L":[],"S":[{"id":"ERzXLvHLIk0","t":"Easy Aino Build Guide!","r":262}],"rec":0.3452,"e":"Hydro","s":4,"w":"Claymore","g":"Nod-Krai"},{"n":"Alhaitham","a":"alhaitam haitham dendro","L":[],"S":[{"id":"iYRFxxGU77g","t":"Easy Alhaitam Build in 1 Min","r":431}],"rec":0.5679,"e":"Dendro","s":5,"w":"Sword","g":"Sumeru"},{"n":"Alyosha","a":" electro","L":[],"S":[{"id":"EUJsK4_juhA","t":"Alyosha Best Build Guide!","r":101}],"rec":0.1331,"e":"Electro","s":4,"w":"Polearm","g":"Snezhnaya"},{"n":"Arlecchino","a":"arle father knave pyro","L":[{"id":"tiHOw0Rx9hU","t":"FULL ARLECCHINO BUILD GUIDE! - Best Artifact, Weapons & Teams","d":"9:45","r":176,"g":false}],"S":[{"id":"HyLMaD9rQMo","t":"[Hindi] How to Build Arlecchino in 1 min","r":461}],"rec":0.6074,"e":"Pyro","s":5,"w":"Polearm","g":"Snezhnaya"},{"n":"Baizhu","a":" dendro","L":[],"S":[{"id":"Py2dH3mbZTY","t":"Baizhu Guide in 1 min","r":453}],"rec":0.5968,"e":"Dendro","s":5,"w":"Catalyst","g":"Liyue"},{"n":"Bennett","a":" pyro","L":[{"id":"0iAuUz7ANJk","t":"YOUR BENNETT NEEDS TO BE C6! HERE'S WHY!","d":"10:44","r":140,"g":false},{"id":"FXj--8E1vpY","t":"[Under 5 Min] This is Why You Should C6 Your Bennett","d":"3:49","r":250,"g":false}],"S":[],"rec":0.5469,"e":"Pyro","s":4,"w":"Sword","g":"Mondstadt"},{"n":"Chasca","a":" anemo","L":[{"id":"77FQImKPufs","t":"Natlan Chronicle Characters Quick Build Guide! - Kinich, Xilonen, Varesa, Chasca, Mualani","d":"13:21","r":5,"g":true}],"S":[{"id":"nalYStyEz1Q","t":"The Only Chasca Guide You Need!","r":371}],"rec":0.0195,"e":"Anemo","s":5,"w":"Bow","g":"Natlan"},{"n":"Chevreuse","a":" pyro","L":[],"S":[{"id":"P7y1oRUISg8","t":"How to Build Chevreuse in 1 min","r":508}],"rec":0.6693,"e":"Pyro","s":4,"w":"Polearm","g":"Fontaine"},{"n":"Chiori","a":" geo","L":[],"S":[{"id":"-CSlLaghC3Y","t":"[Hindi] The Only Chiori Guide You\u2019ll Need","r":483}],"rec":0.6364,"e":"Geo","s":5,"w":"Sword","g":"Inazuma"},{"n":"Citlali","a":" cryo","L":[{"id":"7ezYAbpeJqk","t":"Build YOUR CITLALI Correctly - CITLALI FULL GUIDE!","d":"11:25","r":189,"g":false}],"S":[{"id":"WPc12CJJHyI","t":"Citlali Best Weapon & Artifacts- Build Guide in 1 Min","r":358}],"rec":0.4717,"e":"Cryo","s":5,"w":"Catalyst","g":"Natlan"},{"n":"Clorinde","a":" electro","L":[{"id":"ZfElsb8n01Q","t":"CLORINDE BEST ELECTRO DPS GUIDE - Best Artifact, Weapons & Teams","d":"8:46","r":175,"g":false}],"S":[{"id":"GxeUchZdj5w","t":"How to Build Clorinde in 1 Min","r":432}],"rec":0.5692,"e":"Electro","s":5,"w":"Sword","g":"Fontaine"},{"n":"Columbina","a":" hydro","L":[{"id":"NNays1YWaiw","t":"The ONLY Columbina Guide That You Will Need! (Best Artifacts, Weapons, Teams and More!)","d":"11:04","r":87,"g":false}],"S":[],"rec":0.3398,"e":"Hydro","s":5,"w":"Catalyst","g":"Nod-Krai"},{"n":"Danica","a":" electro","L":[{"id":"DVf_u_D2FAI","t":"C0R0 Tsaritsa & Danica are BROKEN! - Complete Build Guide (Best Weapons, Artifacts, Teams)","d":"9:36","r":6,"g":true},{"id":"duYsuUT5fOI","t":"Are They BROKEN Characters?! Tsaritsa & Danica Full Kit Explanation in Hindi","d":"7:05","r":11,"g":true}],"S":[],"rec":0.0234,"e":"Electro","s":5,"w":"Claymore","g":"Snezhnaya"},{"n":"Durin","a":" pyro","L":[{"id":"rqd5CzFoyh4","t":"Complete DURIN Sub-DPS Build Guide (Kit Explained, Best Artifacts, Weapons, Teams)","d":"10:03","r":93,"g":false}],"S":[],"rec":0.3633,"e":"Pyro","s":5,"w":"Sword","g":"Mondstadt"},{"n":"Emilie","a":" dendro","L":[],"S":[{"id":"eGwENS45Vf0","t":"How to Build Emilie in Genshin Impact","r":408}],"rec":0.5375,"e":"Dendro","s":5,"w":"Polearm","g":"Fontaine"},{"n":"Escoffier","a":" cryo","L":[{"id":"n6ralrAUIIw","t":"ESCOFFIER IS THE BEST CRYO SUB-DPS! - Full Build Guide (Best Weapons, Artifacts & Teams)","d":"9:06","r":150,"g":false},{"id":"s2TGI7-XcpU","t":"DPS Damage Comparison WITH & WITHOUT Support Escoffier","d":"9:38","r":149,"g":false}],"S":[{"id":"mIKx5WDLLzU","t":"[Hindi] Let\u2019s Build Perfect Escoffier in 3 mins!","r":47}],"rec":0.0619,"e":"Cryo","s":5,"w":"Polearm","g":"Fontaine"},{"n":"Flins","a":" electro","L":[{"id":"-6mgcmhcg74","t":"UPDATED Best F2P DPS FLINS! - Best Artifacts, Best Weapons & Best Teams!","d":"11:15","r":72,"g":false},{"id":"trqfdguM8wo","t":"The Best F2P Electro DPS FLINS! - Complete Build Guide (Weapons, Artifacts, Teams & More)","d":"11:27","r":107,"g":false}],"S":[],"rec":0.2812,"e":"Electro","s":5,"w":"Polearm","g":"Nod-Krai"},{"n":"Furina","a":"focalors hydro archon hydro","L":[{"id":"DEVkrQVt1ow","t":"Best SUB-DPS, BUFFER & SUPPORT! - Complete Furina Build Guide!","d":"7:55","r":168,"g":false}],"S":[{"id":"1Lw7e4aldF0","t":"The Only Furina Build Guide You\u2019ll Need!","r":28},{"id":"dh3yLTb5K5o","t":"How To Build Furina in 1 Min","r":427}],"rec":0.0369,"e":"Hydro","s":5,"w":"Sword","g":"Fontaine"},{"n":"Gaming","a":" pyro","L":[],"S":[{"id":"NOavIeeR8ZM","t":"[Hindi] How to Build Gaming in 1 min","r":500}],"rec":0.6588,"e":"Pyro","s":4,"w":"Claymore","g":"Liyue"},{"n":"Iansan","a":" electro","L":[],"S":[{"id":"C7ZaWQCt_OY","t":"[Hindi] The Only Iansan Build Guide You\u2019ll Need!","r":285},{"id":"Ejh-VQ4F0Qs","t":"[Hindi] ULTIMATE IANSAN GUIDE- BEST BUILD, WEAPONS, ARTIFACTS & TEAM","r":331}],"rec":0.3755,"e":"Electro","s":4,"w":"Polearm","g":"Natlan"},{"n":"Ineffa","a":" electro","L":[],"S":[{"id":"OHqKu5RI3l4","t":"Build Your Ineffa Now!","r":261}],"rec":0.3439,"e":"Electro","s":5,"w":"Polearm","g":"Nod-Krai"},{"n":"Itto","a":"arataki arataki geo","L":[],"S":[{"id":"vSsivNJsyGM","t":"[Hindi] How To Build ITTO in 1min","r":482}],"rec":0.635,"e":"Geo","s":5,"w":"Claymore","g":"Inazuma"},{"n":"Kaedehara Kazuha","a":"kazuha kazhua anemo","L":[],"S":[{"id":"vmHFCbES6fE","t":"[Hindi] Kazhua Build in 1 min","r":475}],"rec":0.6258,"e":"Anemo","s":5,"w":"Sword","g":"Inazuma"},{"n":"Kinich","a":" dendro","L":[{"id":"DkTfWRwVXpc","t":"KINICH THE BEST DENDRO DPS - Complete Build Guide (Best Artifacts, Weapons & Teams!)","d":"10:22","r":142,"g":false},{"id":"77FQImKPufs","t":"Natlan Chronicle Characters Quick Build Guide! - Kinich, Xilonen, Varesa, Chasca, Mualani","d":"13:21","r":5,"g":true}],"S":[{"id":"sFiqL1y3d-c","t":"Kinich Build in 1 Min","r":395}],"rec":0.0195,"e":"Dendro","s":5,"w":"Claymore","g":"Natlan"},{"n":"Lan Yan","a":"lanyan anemo","L":[{"id":"hWObw34-VfA","t":"C0 LANYAN IS AMAZING! - Complete Lanyan Build Guide!","d":"8:48","r":179,"g":false}],"S":[],"rec":0.6992,"e":"Anemo","s":4,"w":"Catalyst","g":"Liyue"},{"n":"Lauma","a":" dendro","L":[{"id":"dIEvPz3k_js","t":"LAUMA IS BROKEN! - Complete Lauma Build Guide (Weapons, Artifacts, Teams & More)","d":"11:14","r":114,"g":false}],"S":[{"id":"_msdm-MposQ","t":"Build Your Lauma Under 2 Mins!","r":260}],"rec":0.3426,"e":"Dendro","s":5,"w":"Catalyst","g":"Nod-Krai"},{"n":"Linnea","a":" geo","L":[{"id":"Dekn5Lp-zys","t":"LINNEA IS TOO GOOD! Complete Build Guide! (Best Weapons, Artifacts, Teams & More!)","d":"11:27","r":55,"g":false}],"S":[{"id":"zRgutYjbBAQ","t":"Perfect Linnea Build Guide in 2 mins","r":9}],"rec":0.0119,"e":"Geo","s":5,"w":"Bow","g":"Nod-Krai"},{"n":"Lyney","a":" pyro","L":[],"S":[{"id":"67FLqZjjRPg","t":"[Hindi] How to build Lyney","r":458}],"rec":0.6034,"e":"Pyro","s":5,"w":"Bow","g":"Fontaine"},{"n":"Mavuika","a":"pyro archon pyro","L":[{"id":"OhmH_bfpwTc","t":"MAVUIKA GUIDE! Best Mavuika Build - Weapons, Artifacts & Teams","d":"13:51","r":190,"g":false}],"S":[{"id":"h6cod2aQLi8","t":"Build Your Mavuika Perfectly- 1 Min Guide","r":359}],"rec":0.473,"e":"Pyro","s":5,"w":"Claymore","g":"Natlan"},{"n":"Mitya","a":" electro","L":[],"S":[{"id":"DTN1jUjF-bM","t":"The Only Mitya Build Guide You\u2019ll Need!","r":30},{"id":"Zu4Xjj513lM","t":"How To Play Mitya and Do Rotations!","r":29}],"rec":0.0382,"e":"Electro","s":5,"w":"Catalyst","g":"Snezhnaya"},{"n":"Mizuki","a":" yumemizuki anemo","L":[{"id":"S-iebVRYmTg","t":"MIZUKI GOD SWIRL DPS GUIDE! - Best Artifacts, Weapons, & Teams!","d":"9:36","r":172,"g":false}],"S":[{"id":"jAes7maFI4A","t":"[Hindi] God Tier Mizuki Stellar Swirl Build Guide!","r":99}],"rec":0.1304,"e":"Anemo","s":5,"w":"Catalyst","g":"Inazuma"},{"n":"Mualani","a":" hydro","L":[{"id":"77FQImKPufs","t":"Natlan Chronicle Characters Quick Build Guide! - Kinich, Xilonen, Varesa, Chasca, Mualani","d":"13:21","r":5,"g":true}],"S":[{"id":"ICPE4IPBjkY","t":"Mualani Build Guide \ud83e\udd88","r":403}],"rec":0.0195,"e":"Hydro","s":5,"w":"Catalyst","g":"Natlan"},{"n":"Nahida","a":"kusanali dendro archon dendro","L":[],"S":[{"id":"WkEzLt1dwbY","t":"[Hindi] Nahida Build Guide in 1 Min","r":498}],"rec":0.6561,"e":"Dendro","s":5,"w":"Catalyst","g":"Sumeru"},{"n":"Navia","a":" geo","L":[{"id":"QMhxF8ybHEM","t":"NAVIA IS EXTREMELY POWERFUL GEO DPS! - Best Weapons, Artifacts, Team Comps & Constellations!","d":"10:57","r":152,"g":false}],"S":[{"id":"opz_qfSURBA","t":"[Hindi] Quick Guide on How to Build Navia","r":528}],"rec":0.5938,"e":"Geo","s":5,"w":"Claymore","g":"Fontaine"},{"n":"Nefer","a":" dendro","L":[{"id":"Ea5xW8jVpAU","t":"The BEST & EASY Nefer Build Guide! - Best Weapons, Artifacts & Teams!","d":"11:15","r":47,"g":false},{"id":"UJB0UdrAkJU","t":"Nefer is A Good DPS But... (Full Build Guide, Best Weapons, Artifacts & Team!)","d":"11:50","r":96,"g":false}],"S":[{"id":"PSQkKmcV_qQ","t":"This Nefer Build Is Unreal!","r":40},{"id":"5k776_LbaCA","t":"How To Use Nefer Properly!","r":154}],"rec":0.0527,"e":"Dendro","s":5,"w":"Catalyst","g":"Nod-Krai"},{"n":"Neuvillette","a":"neuv hydro","L":[],"S":[{"id":"WzN0z_b5kCQ","t":"[Hindi] How to Build Neuvillette","r":476}],"rec":0.6271,"e":"Hydro","s":5,"w":"Catalyst","g":"Fontaine"},{"n":"Nicole","a":" pyro","L":[],"S":[{"id":"oE85NcpXYd0","t":"[Hindi] Quick & Easy Nicole Build Guide!","r":143}],"rec":0.1884,"e":"Pyro","s":5,"w":"Catalyst","g":"None"},{"n":"Odette","a":" cryo","L":[],"S":[{"id":"RCjDnSxhG2A","t":"[Hindi] Perfect Odette Build Guide","r":104}],"rec":0.137,"e":"Cryo","s":5,"w":"Sword","g":"Snezhnaya"},{"n":"Ororon","a":" electro","L":[],"S":[{"id":"Ee1queTFzgI","t":"How To Build Ororon","r":372}],"rec":0.4901,"e":"Electro","s":4,"w":"Bow","g":"Natlan"},{"n":"Raiden Shogun","a":"raiden ei shogun electro","L":[{"id":"M7ouJiRuhvk","t":"Best Raiden Shogun Build Guide - Artifacts, Weapons, Talents, Cons!","d":"9:22","r":143,"g":false}],"S":[{"id":"JoCP25QGLZg","t":"Raiden Shogun Build in 1 min","r":396}],"rec":0.5217,"e":"Electro","s":5,"w":"Polearm","g":"Inazuma"},{"n":"Sandrone","a":" cryo","L":[],"S":[{"id":"Xotuo-ssA2k","t":"[Hindi] This Is How You Can Build Your Sandrone Perfectly!","r":126}],"rec":0.166,"e":"Cryo","s":5,"w":"Claymore","g":"Snezhnaya"},{"n":"Shenhe","a":" cryo","L":[{"id":"S5-Lk6Bzxvc","t":"SHENHE is Still THE BEST - Complete Build Guide (Artifacts, Weapons, Teams, Constellations)","d":"8:48","r":133,"g":false}],"S":[],"rec":0.5195,"e":"Cryo","s":5,"w":"Polearm","g":"Liyue"},{"n":"Skirk","a":" cryo","L":[{"id":"TH6Us2oukuc","t":"DON'T BUILD SKIRK WRONG! Complete Guide - Best Artifacts, Weapons & Teams!","d":"14:14","r":64,"g":false},{"id":"q-XZniJR_8A","t":"SKIRK IS SUPER AMAZING! - Full Build Guide (Weapons, Artifacts & Team)","d":"14:21","r":136,"g":false}],"S":[{"id":"CGCpv-0wG4c","t":"[Hindi] Perfectly Build Your Skirk in 3 Mins!","r":48}],"rec":0.0632,"e":"Cryo","s":5,"w":"Sword","g":"None"},{"n":"Tighnari","a":" dendro","L":[],"S":[{"id":"YmuoFBYLEDY","t":"Easy F2P Tighnari Build","r":280}],"rec":0.3689,"e":"Dendro","s":5,"w":"Bow","g":"Sumeru"},{"n":"Tsaritsa","a":"cryo archon anastasya cryo","L":[{"id":"DVf_u_D2FAI","t":"C0R0 Tsaritsa & Danica are BROKEN! - Complete Build Guide (Best Weapons, Artifacts, Teams)","d":"9:36","r":6,"g":true},{"id":"duYsuUT5fOI","t":"Are They BROKEN Characters?! Tsaritsa & Danica Full Kit Explanation in Hindi","d":"7:05","r":11,"g":true}],"S":[],"rec":0.0234,"e":"Cryo","s":5,"w":"Bow","g":"Snezhnaya"},{"n":"Valeriy","a":" electro","L":[],"S":[{"id":"Cu87dC31FGQ","t":"Build & Use Valeriy Correctly!","r":26}],"rec":0.0343,"e":"Electro","s":4,"w":"Sword","g":"Snezhnaya"},{"n":"Varesa","a":"veresa electro","L":[{"id":"c8rShq789do","t":"COMPLETE VARESA GUIDE - How To Use, Best Weapon, Best Artifact, Best Teams & Full Rotation!","d":"12:43","r":162,"g":false},{"id":"77FQImKPufs","t":"Natlan Chronicle Characters Quick Build Guide! - Kinich, Xilonen, Varesa, Chasca, Mualani","d":"13:21","r":5,"g":true}],"S":[{"id":"dLHwEtVSpxQ","t":"ULTIMATE VERESA BUILD GUIDE in 1 Min  #","r":329}],"rec":0.0195,"e":"Electro","s":5,"w":"Catalyst","g":"Natlan"},{"n":"Varka","a":" anemo","L":[{"id":"OEJ9KqFKEas","t":"Varka Complete Build Guide | Best Weapons, Artifacts, Stats & Teams!","d":"12:44","r":70,"g":false}],"S":[],"rec":0.2734,"e":"Anemo","s":5,"w":"Claymore","g":"Mondstadt"},{"n":"Venti","a":"barbatos anemo archon anemo","L":[],"S":[{"id":"bKcRLH5-uDc","t":"The Only Venti Guide You\u2019ll Need!","r":318}],"rec":0.419,"e":"Anemo","s":5,"w":"Bow","g":"Mondstadt"},{"n":"Vesna","a":" anemo","L":[],"S":[{"id":"zFx1RG_pmVg","t":"[Hindi] The Only Vesna Build Guide You Will Need!","r":64}],"rec":0.0843,"e":"Anemo","s":5,"w":"Sword","g":"Snezhnaya"},{"n":"Vodyanitsa","a":" hydro","L":[],"S":[{"id":"XGAsvSXVxtM","t":"The Only Vodyanitsa Build Guide You will Need!","r":63}],"rec":0.083,"e":"Hydro","s":5,"w":"Catalyst","g":"Snezhnaya"},{"n":"Wanderer","a":"scaramouche scara kunikuzushi anemo","L":[],"S":[{"id":"IP7DmP52omU","t":"Wanderer Guide in 1 min | Genshin Impact","r":454}],"rec":0.5982,"e":"Anemo","s":5,"w":"Catalyst","g":"Sumeru"},{"n":"Wriothesley","a":"wrio wriothesly cryo","L":[{"id":"3icypJO6_8Q","t":"Complete WRIOTHESLEY BUILD Guide!","d":"8:55","r":169,"g":false}],"S":[],"rec":0.6602,"e":"Cryo","s":5,"w":"Catalyst","g":"Fontaine"},{"n":"Xianyun","a":"cloud retainer anemo","L":[],"S":[{"id":"TsMJGhMaAp8","t":"[Hindi] How to Build Xianyun in 1 min","r":502}],"rec":0.6614,"e":"Anemo","s":5,"w":"Catalyst","g":"Liyue"},{"n":"Xiao","a":" anemo","L":[],"S":[{"id":"zW1a-b-SRvs","t":"[Hindi] How to Build Xiao in 1 min","r":488}],"rec":0.643,"e":"Anemo","s":5,"w":"Polearm","g":"Liyue"},{"n":"Xilonen","a":" geo","L":[{"id":"yWz0wDoPQ34","t":"XILONEN IS THE BEST! - Complete Build Video Guide!","d":"14:10","r":159,"g":false},{"id":"77FQImKPufs","t":"Natlan Chronicle Characters Quick Build Guide! - Kinich, Xilonen, Varesa, Chasca, Mualani","d":"13:21","r":5,"g":true}],"S":[{"id":"GcWU98NoNDk","t":"Easy Xilonen Build Guide!","r":388}],"rec":0.0195,"e":"Geo","s":5,"w":"Sword","g":"Natlan"},{"n":"Yae Miko","a":"yae miko guuji electro","L":[],"S":[{"id":"nTbWZfYJ5-k","t":"[Hindi] Yae Miko Guide in 1 Min","r":489}],"rec":0.6443,"e":"Electro","s":5,"w":"Catalyst","g":"Inazuma"},{"n":"Yelan","a":" hydro","L":[],"S":[{"id":"bklvlw9VwsE","t":"Yelan Build Guide in 1 Min","r":411}],"rec":0.5415,"e":"Hydro","s":5,"w":"Bow","g":"Liyue"},{"n":"Zibai","a":" geo","L":[{"id":"0ZGM_J_AcvA","t":"ZIBAI The New STRONGEST GEO DPS - Complete Build Guide (Artifacts, Weapons & Teams)","d":"10:28","r":79,"g":false}],"S":[{"id":"lztvVUDKEZg","t":"Perfect Zibai Build Guide in 2 Mins!","r":10},{"id":"DQ4bJ9sVhXU","t":"I Think This Is The Best F2P Zibai Build!","r":203}],"rec":0.0132,"e":"Geo","s":5,"w":"Sword","g":"Liyue"}];
+const $=s=>document.querySelector(s),root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
+const EL={
+ Pyro:{h:14,i:'<path d="M12 2c.6 3.6 5.5 5.8 5.5 11.2a5.5 5.5 0 0 1-11 0c0-2.8 1.7-4.3 2.3-6.6 1 1 1.6 2.3 1.6 3.9 1.4-2.2 1.9-5.1 1.6-8.5Z" fill="currentColor"/>'},
+ Hydro:{h:208,i:'<path d="M12 2.5C8.2 8 5.5 11.2 5.5 15a6.5 6.5 0 0 0 13 0c0-3.8-2.7-7-6.5-12.5Z" fill="currentColor"/><path d="M9 15.5a3 3 0 0 0 3 3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>'},
+ Anemo:{h:164,i:'<path d="M3 9h11.5a3 3 0 1 0-3-3M3 13.5h15a3 3 0 1 1-3 3M5 18h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'},
+ Electro:{h:276,i:'<path d="M13.5 2 4.5 13.5h6.5L9.8 22l9.2-12h-6.6Z" fill="currentColor"/>'},
+ Dendro:{h:96,i:'<path d="M4.5 19.5C4.5 9.5 10.5 4 20 4c0 9.5-5.5 15.5-15.5 15.5Z" fill="currentColor"/><path d="M5 19 14 10" stroke="#0a0b1e" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>'},
+ Cryo:{h:188,i:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'},
+ Geo:{h:42,i:'<path d="M12 2 20 9.5 12 22 4 9.5Z" fill="currentColor"/><path d="M4 9.5h16M12 2l-3 7.5L12 22l3-12.5Z" fill="none" stroke="#0a0b1e" stroke-width="1.2" stroke-linejoin="round" opacity=".45"/>'}};
+const EORD=['Pyro','Hydro','Anemo','Electro','Dendro','Cryo','Geo'];
+const eic=(e,cls='')=>`<svg class="eic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${EL[e].i}</svg>`;
+DATA.forEach(c=>{c.h=EL[c.e].h;c.k=slug(c.n);c.tot=c.L.length+c.S.length});
+
+/* ---------- sound ---------- */
+let ac=null,sound=true;
+try{sound=localStorage.getItem('codex-snd')!=='0'}catch(e){}
+const sndBtn=$('#snd');
+const icon=()=>{sndBtn.setAttribute('aria-pressed',sound);sndBtn.innerHTML=sound?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="m17 9 5 6M22 9l-5 6"/></svg>'};
+icon();
+function tone(f,t0,dur,type,vol){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,ac.currentTime+t0);g.gain.setValueAtTime(0,ac.currentTime+t0);g.gain.linearRampToValueAtTime(vol,ac.currentTime+t0+.012);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t0+dur);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t0);o.stop(ac.currentTime+t0+dur+.05)}
+const SFX={
+  tick(){tone(2400,0,.05,'sine',.025)},
+  click(){tone(880,0,.12,'triangle',.06);tone(1320,.04,.14,'sine',.04)},
+  open(){[659,831,988,1319].forEach((f,i)=>tone(f,i*.07,.5,'sine',.05));tone(1976,.3,.8,'sine',.02)},
+  close(){[988,740,494].forEach((f,i)=>tone(f,i*.06,.25,'triangle',.04))},
+  type(){tone(1600+Math.random()*500,0,.03,'square',.008)}};
+function play(n){if(!sound)return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();SFX[n]()}catch(e){}}
+sndBtn.addEventListener('click',()=>{sound=!sound;try{localStorage.setItem('codex-snd',sound?'1':'0')}catch(e){}icon();play('click')});
+let lastTick=0;
+document.addEventListener('pointerover',e=>{const t=e.target.closest('.card,.chip,.vl a,[data-s],.az a');if(t&&!t.contains(e.relatedTarget)&&ac&&performance.now()-lastTick>60){lastTick=performance.now();play('tick')}});
+
+/* ---------- background music (generated live, soft ambient) ---------- */
+let music=true;try{music=localStorage.getItem('codex-mus')!=='0'}catch(e){}
+const musBtn=$('#mus');let M=null,started=false;
+function ensureAC(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function buildMusic(){
+  const a=ensureAC(),out=a.createGain();out.gain.value=0;
+  const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;
+  const rev=a.createConvolver(),len=a.sampleRate*3.2,buf=a.createBuffer(2,len,a.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  rev.buffer=buf;const wet=a.createGain();wet.gain.value=.55;
+  lp.connect(out);lp.connect(rev);rev.connect(wet);wet.connect(out);out.connect(a.destination);
+  const chords=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,62]];
+  const scale=[72,74,76,79,81,84,86,88];
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  let step=0,timer=null;
+  function pad(notes,t,dur){notes.forEach((m,i)=>{['sine','triangle'].forEach((ty,k)=>{const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=hz(m);o.detune.value=(k?7:-5)+i;const v=k?.012:.022;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+2.2);g.gain.setValueAtTime(v,t+dur-2);g.gain.linearRampToValueAtTime(0,t+dur+.6);o.connect(g).connect(lp);o.start(t);o.stop(t+dur+.8)})})}
+  function bell(m,t,v){const o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain();o.type='sine';o2.type='sine';o.frequency.value=hz(m);o2.frequency.value=hz(m)*2.01;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.6);o.connect(g);o2.connect(g);g.connect(lp);o.start(t);o2.start(t);o.stop(t+2.8);o2.stop(t+2.8)}
+  function bar(){const t=a.currentTime+.1,dur=6.4,c=chords[step%4];pad(c,t,dur);bell(c[0]+24,t+.05,.03);
+    for(let i=0;i<8;i++){if(Math.random()<.55)bell(scale[Math.floor(Math.random()*scale.length)],t+i*.8+Math.random()*.08,.018+Math.random()*.014)}
+    step++}
+  return{start(){out.gain.cancelScheduledValues(a.currentTime);out.gain.setValueAtTime(out.gain.value,a.currentTime);out.gain.linearRampToValueAtTime(.9,a.currentTime+3);if(!timer){bar();timer=setInterval(bar,6400)}},
+    stop(){out.gain.cancelScheduledValues(a.currentTime);out.gain.setValueAtTime(out.gain.value,a.currentTime);out.gain.linearRampToValueAtTime(0,a.currentTime+1.2);setTimeout(()=>{if(!music&&timer){clearInterval(timer);timer=null}},1300)}};
+}
+const lbl=()=>{musBtn.setAttribute('aria-pressed',music&&started);musBtn.querySelector('.ml').textContent=music?'Music':'Music off'};
+function setMusic(on){music=on;try{localStorage.setItem('codex-mus',on?'1':'0')}catch(e){}lbl();
+  if(!started)return;try{if(!M)M=buildMusic();on?M.start():M.stop()}catch(e){}}
+lbl();
+musBtn.addEventListener('click',e=>{if(!started){started=true;setMusic(true);return}setMusic(!music)});
+const kick=e=>{if(started||!music||e.target.closest('#mus'))return;started=true;setMusic(true)};
+addEventListener('pointerdown',kick);addEventListener('keydown',kick);
+document.addEventListener('visibilitychange',()=>{if(!M||!music)return;document.hidden?M.stop():M.start()});
+
+/* ---------- cursor + spotlight ---------- */
+const cur=$('#cur'),dot=$('#dot');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;root.style.setProperty('--mx',mx+'px');root.style.setProperty('--my',my+'px');dot.style.transform=`translate(${mx}px,${my}px)`;cur.classList.toggle('big',!!e.target.closest('a,button,.card,input,select'))});
+(function loop(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+
+/* ---------- star chart (cursor reveal) ---------- */
+const ring=(r,n,len,w)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2,l=i%5?len:len*2;return `<line x1="${200+Math.cos(a)*r}" y1="${200+Math.sin(a)*r}" x2="${200+Math.cos(a)*(r-l)}" y2="${200+Math.sin(a)*(r-l)}" stroke="currentColor" stroke-width="${w}"/>`}).join('');
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const stars=Array.from({length:70},()=>{const a=rnd()*Math.PI*2,r=60+rnd()*130;return [200+Math.cos(a)*r,200+Math.sin(a)*r,rnd()]});
+const links=[];for(let i=0;i<stars.length;i++)for(let j=i+1;j<stars.length;j++){const d=Math.hypot(stars[i][0]-stars[j][0],stars[i][1]-stars[j][1]);if(d<38&&links.length<90)links.push([i,j])}
+$('#chBase').innerHTML=`<g class="r1"><circle cx="200" cy="200" r="196" fill="none" stroke="currentColor"/>${ring(196,120,5,1)}</g><g class="r2"><circle cx="200" cy="200" r="160" fill="none" stroke="currentColor" stroke-dasharray="2 6"/></g>`+stars.map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="${.8+s[2]*1.2}" fill="currentColor"/>`).join('');
+const letters=DATA.map(c=>c.n[0]);
+$('#chRev').innerHTML=`<g class="r1"><circle cx="200" cy="200" r="196" fill="none" stroke="currentColor" stroke-width="1.5"/>${ring(196,120,5,1.5)}${letters.map((l,i)=>{const a=i/letters.length*Math.PI*2-Math.PI/2;return `<text x="${200+Math.cos(a)*176}" y="${200+Math.sin(a)*176}" font-family="Unbounded" font-size="11" font-weight="700" fill="currentColor" text-anchor="middle" dominant-baseline="middle" transform="rotate(${a*180/Math.PI+90} ${200+Math.cos(a)*176} ${200+Math.sin(a)*176})">${l}</text>`}).join('')}</g>`+links.map(([i,j])=>`<line x1="${stars[i][0]}" y1="${stars[i][1]}" x2="${stars[j][0]}" y2="${stars[j][1]}" stroke="currentColor" stroke-width=".8" opacity=".8"/>`).join('')+stars.map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="${1.6+s[2]*2}" fill="currentColor"/>`).join('');
+const chart=$('#chart');
+chart.addEventListener('pointermove',e=>{const r=chart.getBoundingClientRect();chart.style.setProperty('--rx',(e.clientX-r.left)+'px');chart.style.setProperty('--ry',(e.clientY-r.top)+'px')});
+let touched=false;chart.addEventListener('pointerdown',()=>touched=true);
+if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){(function sw(t){if(!touched){const r=chart.clientWidth/2,a=t/2200;chart.style.setProperty('--rx',r+Math.cos(a)*r*.62+'px');chart.style.setProperty('--ry',r+Math.sin(a)*r*.62+'px')}requestAnimationFrame(sw)})(0)}
+chart.addEventListener('pointerleave',()=>{chart.style.setProperty('--rx','-300px')});
+
+/* ---------- stats ---------- */
+const nL=new Set(DATA.flatMap(c=>c.L.map(v=>v.id))).size,nS=new Set(DATA.flatMap(c=>c.S.map(v=>v.id))).size;
+$('#stats').innerHTML=[[DATA.length,'characters'],[nL,'long guides'],[nS,'Short guides']].map(([n,l])=>`<div><b data-n="${n}">0</b><span>${l}</span></div>`).join('');
+const countUp=(el,n)=>{const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+document.querySelectorAll('#stats b').forEach(b=>countUp(b,+b.dataset.n));countUp($('#coreN'),DATA.length);
+
+/* ---------- list ---------- */
+let F='all',Q='',S='az',E='';
+try{const st=JSON.parse(localStorage.getItem('codex-ui')||'{}');if(st.S)S=st.S;if(st.F)F=st.F;if(st.E&&EL[st.E])E=st.E}catch(e){}
+$('#sort').value=S;document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===F));
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8Z"/></svg>';
+const crest=c=>`<span class="crest"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="40" cy="40" r="30" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="3 4"/><path d="M40 1v7M40 72v7M1 40h7M72 40h7" stroke="currentColor" stroke-width="2"/><path d="M40 10l2 4-2 2-2-2Z" fill="currentColor"/></svg><b>${esc(ini(c.n))}</b><img class="av" src="avatars/${c.k}.png" alt="" loading="lazy" decoding="async"><span class="eb" title="${c.e}">${eic(c.e)}</span></span>`;
+function render(){
+  let a=DATA.filter(c=>(F==='all'||(F==='both'&&c.L.length&&c.S.length)||(F==='long'&&c.L.length)||(F==='short'&&c.S.length))&&(!E||c.e===E)&&(!Q||norm(c.n+c.a).includes(Q)));
+  a.sort(S==='el'?(x,y)=>EORD.indexOf(x.e)-EORD.indexOf(y.e)||x.n.localeCompare(y.n):S==='za'?(x,y)=>y.n.localeCompare(x.n):S==='most'?(x,y)=>y.tot-x.tot||x.n.localeCompare(y.n):S==='new'?(x,y)=>x.rec-y.rec:(x,y)=>x.n.localeCompare(y.n));
+  $('#count').textContent=`${a.length} of ${DATA.length} characters`;
+  const grouped=S==='az'||S==='za';
+  const groups=grouped?a.reduce((m,c)=>((m[c.n[0]]=m[c.n[0]]||[]).push(c),m),{}):S==='el'?a.reduce((m,c)=>((m[c.e]=m[c.e]||[]).push(c),m),{}):{'':a};
+  const keys=Object.keys(groups);
+  $('#az').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>`<a href="#g-${l}" class="${grouped&&groups[l]?'':'off'}">${l}</a>`).join('');
+  $('#list').innerHTML=a.length?keys.map(k=>`<section class="grp${EL[k]?' eg':''}" ${EL[k]?`style="--h:${EL[k].h}"`:k?`id="g-${k}"`:''}>${EL[k]?`<h2>${eic(k)}${k}</h2>`:k?`<h2>${k}</h2>`:`<h2>${S==='most'?'Most guides':'Latest guides'}</h2>`}<div class="grid">${groups[k].map(c=>`<button class="card" style="--h:${c.h}" data-r="${c.s}" data-k="${c.k}" aria-label="Open ${esc(c.n)} guides">${crest(c)}<h3>${esc(c.n)}</h3><span class="meta"><span class="st">${'★'.repeat(c.s)}</span>${esc(c.e)} · ${esc(c.w)}</span><span class="tags">${c.L.length?`<span class="tag l"><i></i>${c.L.length} Long</span>`:''}${c.S.length?`<span class="tag s"><i></i>${c.S.length} Short${c.S.length>1?'s':''}</span>`:''}</span>${c.tot>1?`<span class="twig" aria-hidden="true">${'<b></b>'.repeat(Math.min(c.tot,6))}</span>`:''}<span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`).join('')}</div></section>`).join(''):`<div class="empty"><b>No guide found</b>Try another spelling, or clear the filter.</div>`;
+  observe();
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;setTimeout(()=>el.classList.add('in'),(+el.dataset.d||0));io.unobserve(el)}}),{rootMargin:'0px 0px -40px 0px'});
+function observe(){document.querySelectorAll('.card').forEach((c,i)=>{c.dataset.d=(i%6)*60;io.observe(c)})}
+$('#list').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--cx',x*100+'%');c.style.setProperty('--cy',y*100+'%');c.style.setProperty('--ty',(x-.5)*10+'deg');c.style.setProperty('--tx',(.5-y)*10+'deg')});
+$('#list').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--tx','0deg');c.style.setProperty('--ty','0deg')}});
+$('#list').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)location.hash='c-'+c.dataset.k});
+const cnt=e=>DATA.filter(c=>c.e===e).length;
+$('#els').innerHTML=`<button class="elb all" data-e="" aria-pressed="${!E}">All elements</button>`+EORD.map(e=>`<button class="elb" style="--h:${EL[e].h}" data-e="${e}" aria-pressed="${E===e}">${eic(e)}${e} <span style="opacity:.6">${cnt(e)}</span></button>`).join('');
+$('#els').addEventListener('click',ev=>{const b=ev.target.closest('.elb');if(!b)return;E=b.dataset.e;document.querySelectorAll('.elb').forEach(x=>x.setAttribute('aria-pressed',x===b));play('click');save();render()});
+const save=()=>{try{localStorage.setItem('codex-ui',JSON.stringify({S,F,E}))}catch(e){}};
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));play('click');save();render()}));
+$('#sort').addEventListener('change',e=>{S=e.target.value;play('click');save();render()});
+const q=$('#q');
+q.addEventListener('input',()=>{Q=norm(q.value);play('type');render();if(Q)document.querySelector('.ctl').scrollIntoView({behavior:'smooth'})});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=document.querySelector('.card');if(c)c.click()}});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}if(e.key==='Escape')closeDr()});
+
+/* ---------- optional avatars: put PNGs in an avatars/ folder next to this page ---------- */
+document.addEventListener('load',e=>{if(e.target.classList&&e.target.classList.contains('av'))e.target.classList.add('ok')},true);
+document.addEventListener('error',e=>{if(e.target.classList&&e.target.classList.contains('av'))e.target.remove()},true);
+
+/* ---------- drawer ---------- */
+const dr=$('#dr'),ov=$('#ov');let lastFocus=null;
+function openDr(c){
+  lastFocus=document.activeElement;
+  dr.style.setProperty('--h',c.h);
+  const row=(v,i,s)=>`<li><a class="${s?'s':''}" style="--i:${i}" href="https://www.youtube.com/${s?'shorts/':'watch?v='}${v.id}" target="_blank" rel="noopener"><span class="ic">${PLAY}</span><span><b>${esc(v.t)}</b><small>${s?'YouTube Short':'Long video · '+esc(v.d)}${v.g?'<span class="grpn">· covers several characters</span>':''}</small></span><span class="go">Watch ↗</span></a></li>`;
+  dr.innerHTML=`<div class="dh">${crest(c)}<h2 id="drName">${esc(c.n)}</h2><div class="dmeta"><span class="de">${eic(c.e)}${esc(c.e)}</span><span class="ds">${'★'.repeat(c.s)}</span><span>${esc(c.w)}</span><span>${esc(c.g==='None'?'No region':c.g)}</span></div><p>${c.L.length} long guide${c.L.length===1?'':'s'} · ${c.S.length} Short${c.S.length===1?'':'s'}</p><button class="ib x" id="xb" aria-label="Close" data-s><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="tree">
+  <div class="br lg"><div class="node">Long guides <em>${c.L.length}</em></div>${c.L.length?`<ul class="vl">${c.L.map((v,i)=>row(v,i,0)).join('')}</ul>`:`<p class="none">No long guide for ${esc(c.n)} yet — the Short below has the build.</p>`}</div>
+  <div class="br sh"><div class="node">Short guides <em>${c.S.length}</em></div>${c.S.length?`<ul class="vl">${c.S.map((v,i)=>row(v,i+c.L.length,1)).join('')}</ul>`:`<p class="none">No Short for ${esc(c.n)} yet — watch the long guide above.</p>`}</div>
+  </div>`;
+  dr.scrollTop=0;dr.classList.add('on');ov.classList.add('on');document.body.style.overflow='hidden';
+  $('#xb').addEventListener('click',()=>closeDr());
+  setTimeout(()=>dr.focus(),50);play('open');
+}
+function closeDr(fromHash){if(!dr.classList.contains('on'))return;dr.classList.remove('on');ov.classList.remove('on');document.body.style.overflow='';play('close');if(!fromHash&&location.hash.startsWith('#c-')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash='top'}}if(lastFocus)lastFocus.focus()}
+ov.addEventListener('click',()=>closeDr());
+function route(){const h=location.hash;if(h.startsWith('#c-')){const c=DATA.find(x=>'c-'+x.k===h.slice(1));if(c)openDr(c)}else closeDr(true)}
+addEventListener('hashchange',route);
+
+render();route();
+}
+</script>
+</body>
+</html>
